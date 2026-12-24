@@ -1,0 +1,52 @@
+.mobileNav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4rem;
+  background: white;
+  border-top: 1px solid var(--soft-grey, #F1F5F9);
+  box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05);
+  z-index: 40;
+}
+
+@media (max-width: 768px) {
+  .mobileNav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #94A3B8;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  flex: 1;
+}
+
+.iconWrapper {
+  transition: all 0.2s;
+}
+
+.active {
+  color: var(--royal-blue, #2563EB);
+  transform: translateY(-2px);
+}
+
+.label {
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-size: 0.625rem;
+  font-weight: 500;
+}
+
+.activeLabel {
+  color: var(--royal-blue, #2563EB);
+  font-weight: 600;
+}
