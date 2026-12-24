@@ -1,0 +1,5 @@
+.container { display: flex; flex-direction: column; gap: 2rem; }
+.header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.header h1 { font-size: 2rem; font-family: var(--font-heading); color: var(--color-text); }
+.search { width: 300px; max-width: 100%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
