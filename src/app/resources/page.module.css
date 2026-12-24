@@ -1,0 +1,13 @@
+.container { display: flex; flex-direction: column; gap: 2rem; }
+.header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.header h1 { font-family: var(--font-heading); font-size: 2rem; color: var(--color-text); }
+.search { width: 300px; max-width: 100%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.resourceCard { display: flex; gap: 1.5rem; align-items: center; padding: 1.5rem; transition: transform 0.2s; }
+.resourceCard:hover { transform: translateY(-3px); border-color: var(--color-primary); }
+.typeIcon { font-size: 2.5rem; background: rgba(255,255,255,0.05); width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); }
+.info { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.info h3 { font-family: var(--font-heading); font-size: 1.1rem; }
+.info p { color: var(--color-text-muted); font-size: 0.9rem; }
+.link { color: var(--color-primary); text-decoration: none; font-weight: 500; font-size: 0.9rem; align-self: flex-start; }
+.link:hover { text-decoration: underline; }
