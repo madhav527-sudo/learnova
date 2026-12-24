@@ -1,0 +1,49 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sm {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.md {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.default {
+  background: var(--soft-grey, #F1F5F9);
+  color: var(--deep-navy, #0F172A);
+}
+
+.success {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.warning {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.error {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.info {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.purple {
+  background: #F3E8FF;
+  color: #6B21A8;
+}
