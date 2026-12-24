@@ -1,0 +1,48 @@
+.card {
+  border-radius: var(--radius-lg, 0.75rem);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.default {
+  background: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--soft-grey, #F1F5F9);
+}
+
+.gradient {
+  background: linear-gradient(135deg, var(--royal-blue, #2563EB), var(--royal-purple, #7C3AED));
+  color: white;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+.padding-none { padding: 0; }
+.padding-sm { padding: 1rem; }
+.padding-md { padding: 1.5rem; }
+.padding-lg { padding: 2rem; }
+
+.gradientBorder {
+  background: linear-gradient(135deg, var(--royal-blue, #2563EB), var(--royal-purple, #7C3AED));
+  padding: 2px;
+}
+
+.innerContent {
+  background: white;
+  border-radius: calc(var(--radius-lg, 0.75rem) - 2px);
+  height: 100%;
+  width: 100%;
+}
+.glass .innerContent {
+  background: rgba(255, 255, 255, 0.8);
+}
