@@ -1,0 +1,447 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── USER & AUTH ───────────────────────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("STUDENT") // STUDENT | TEACHER | ADMIN
+  avatar       String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  studentProfile StudentProfile?
+  teacherProfile TeacherProfile?
+  notifications  Notification[]
+
+  @@index([email])
+  @@index([role])
+}
+
+model StudentProfile {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  collegeId          String?
+  college            College? @relation(fields: [collegeId], references: [id])
+  year               Int?
+  semester           Int?
+  xp                 Int      @default(0)
+  level              Int      @default(1)
+  totalStudyHours    Float    @default(0)
+  onboardingComplete Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  enrollments        Enrollment[]
+  sessionAttendances SessionAttendance[]
+  sessionProgress    SessionProgress[]
+  feedbacks          LearningFeedback[]
+  quizAttempts       QuizAttempt[]
+  progress           StudentProgress[]
+  streak             LearningStreak?
+  achievements       StudentAchievement[]
+  recommendations    Recommendation[]
+  aiConversations    AIConversation[]
+
+  @@index([userId])
+  @@index([collegeId])
+}
+
+model TeacherProfile {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  departmentId   String?
+  department     Department? @relation(fields: [departmentId], references: [id])
+  specialization String?
+  bio            String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  subjects Subject[]
+
+  @@index([userId])
+}
+
+// ─── INSTITUTION ──────────────────────────────────────────
+
+model College {
+  id        String   @id @default(cuid())
+  name      String
+  location  String?
+  createdAt DateTime @default(now())
+
+  departments Department[]
+  students    StudentProfile[]
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String
+  collegeId String
+  college   College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  subjects Subject[]
+  teachers TeacherProfile[]
+
+  @@index([collegeId])
+}
+
+// ─── ACADEMIC CONTENT ─────────────────────────────────────
+
+model Subject {
+  id           String   @id @default(cuid())
+  name         String
+  code         String   @unique
+  description  String?
+  semester     Int
+  credits      Int      @default(3)
+  imageUrl     String?
+  color        String?  // Hex color for UI
+  teacherId    String
+  teacher      TeacherProfile @relation(fields: [teacherId], references: [id])
+  departmentId String?
+  department   Department?    @relation(fields: [departmentId], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  topics      Topic[]
+  enrollments Enrollment[]
+  resources   Resource[]
+  quizzes     Quiz[]
+  progress    StudentProgress[]
+  recommendations Recommendation[]
+
+  @@index([semester])
+  @@index([teacherId])
+  @@index([code])
+}
+
+model Topic {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  order       Int      @default(0)
+  subjectId   String
+  subject     Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  concepts Concept[]
+  sessions LearningSession[]
+  resources Resource[]
+  quizzes  Quiz[]
+  progress StudentProgress[]
+
+  @@index([subjectId])
+  @@index([order])
+}
+
+model Concept {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  content     String?  // Rich text content
+  order       Int      @default(0)
+  topicId     String
+  topic       Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sessionProgress SessionProgress[]
+  feedbacks       LearningFeedback[]
+  progress        StudentProgress[]
+
+  @@index([topicId])
+  @@index([order])
+}
+
+// ─── ENROLLMENT & LEARNING ────────────────────────────────
+
+model Enrollment {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId  String
+  subject    Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  status     String   @default("ACTIVE") // ACTIVE | COMPLETED | DROPPED
+  enrolledAt DateTime @default(now())
+
+  @@unique([studentId, subjectId])
+  @@index([studentId])
+  @@index([subjectId])
+}
+
+model LearningSession {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  topicId     String
+  topic       Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  scheduledAt DateTime
+  duration    Int      @default(60) // minutes
+  type        String   @default("LECTURE") // LECTURE | LAB | TUTORIAL | REVISION
+  status      String   @default("UPCOMING") // UPCOMING | LIVE | COMPLETED | CANCELLED
+  meetingUrl  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  attendances     SessionAttendance[]
+  sessionProgress SessionProgress[]
+
+  @@index([topicId])
+  @@index([scheduledAt])
+  @@index([status])
+}
+
+model SessionAttendance {
+  id        String   @id @default(cuid())
+  sessionId String
+  session   LearningSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId String
+  student   StudentProfile  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  status    String   @default("PRESENT") // PRESENT | ABSENT | LATE
+  joinedAt  DateTime @default(now())
+  leftAt    DateTime?
+
+  @@unique([sessionId, studentId])
+  @@index([sessionId])
+  @@index([studentId])
+}
+
+model SessionProgress {
+  id          String   @id @default(cuid())
+  sessionId   String
+  session     LearningSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId   String
+  student     StudentProfile  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  conceptId   String?
+  concept     Concept? @relation(fields: [conceptId], references: [id])
+  completed   Boolean  @default(false)
+  completedAt DateTime?
+
+  @@unique([sessionId, studentId, conceptId])
+  @@index([sessionId])
+  @@index([studentId])
+}
+
+model LearningFeedback {
+  id                String   @id @default(cuid())
+  studentId         String
+  student           StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  conceptId         String?
+  concept           Concept? @relation(fields: [conceptId], references: [id])
+  sessionId         String?
+  understandingLevel Int     // 1-5
+  notes             String?
+  createdAt         DateTime @default(now())
+
+  @@index([studentId])
+  @@index([conceptId])
+}
+
+// ─── RESOURCES ────────────────────────────────────────────
+
+model Resource {
+  id         String   @id @default(cuid())
+  title      String
+  type       String   @default("NOTE") // NOTE | PDF | VIDEO | LINK | SLIDE
+  url        String?
+  content    String?
+  subjectId  String
+  subject    Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topicId    String?
+  topic      Topic?   @relation(fields: [topicId], references: [id])
+  uploadedBy String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([subjectId])
+  @@index([topicId])
+  @@index([type])
+}
+
+// ─── QUIZZES ──────────────────────────────────────────────
+
+model Quiz {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?
+  subjectId    String
+  subject      Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topicId      String?
+  topic        Topic?   @relation(fields: [topicId], references: [id])
+  createdBy    String
+  timeLimit    Int?     // minutes
+  passingScore Int      @default(60) // percentage
+  isPublished  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  questions Question[]
+  attempts  QuizAttempt[]
+
+  @@index([subjectId])
+  @@index([topicId])
+}
+
+model Question {
+  id            String @id @default(cuid())
+  quizId        String
+  quiz          Quiz   @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  text          String
+  options       String // JSON array of options
+  correctAnswer Int    // index of correct option
+  explanation   String?
+  points        Int    @default(10)
+  order         Int    @default(0)
+
+  @@index([quizId])
+}
+
+model QuizAttempt {
+  id          String   @id @default(cuid())
+  quizId      String
+  quiz        Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  studentId   String
+  student     StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  score       Float
+  totalPoints Int
+  answers     String   // JSON: { questionId: selectedAnswer }
+  startedAt   DateTime @default(now())
+  completedAt DateTime?
+
+  @@index([quizId])
+  @@index([studentId])
+}
+
+// ─── PROGRESS & GAMIFICATION ──────────────────────────────
+
+model StudentProgress {
+  id              String   @id @default(cuid())
+  studentId       String
+  student         StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId       String?
+  subject         Subject? @relation(fields: [subjectId], references: [id])
+  topicId         String?
+  topic           Topic?   @relation(fields: [topicId], references: [id])
+  conceptId       String?
+  concept         Concept? @relation(fields: [conceptId], references: [id])
+  progressPercent Float    @default(0)
+  lastActivity    DateTime @default(now())
+
+  @@unique([studentId, subjectId, topicId, conceptId])
+  @@index([studentId])
+  @@index([subjectId])
+}
+
+model LearningStreak {
+  id               String   @id @default(cuid())
+  studentId        String   @unique
+  student          StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  currentStreak    Int      @default(0)
+  longestStreak    Int      @default(0)
+  lastActivityDate DateTime @default(now())
+
+  @@index([studentId])
+}
+
+model Achievement {
+  id          String @id @default(cuid())
+  name        String @unique
+  description String
+  icon        String // emoji or icon name
+  category    String @default("GENERAL") // GENERAL | STREAK | QUIZ | SESSION | MASTERY
+  criteria    String // JSON description of criteria
+  xpReward    Int    @default(50)
+
+  studentAchievements StudentAchievement[]
+}
+
+model StudentAchievement {
+  id            String   @id @default(cuid())
+  studentId     String
+  student       StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  achievementId String
+  achievement   Achievement    @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  unlockedAt    DateTime @default(now())
+
+  @@unique([studentId, achievementId])
+  @@index([studentId])
+  @@index([achievementId])
+}
+
+// ─── RECOMMENDATIONS ──────────────────────────────────────
+
+model Recommendation {
+  id              String   @id @default(cuid())
+  studentId       String
+  student         StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  type            String   // REVISE | PRACTICE | WATCH | QUIZ | EXPLORE
+  title           String
+  description     String
+  reason          String?
+  priority        Int      @default(0) // higher = more important
+  relatedSubjectId String?
+  relatedSubject  Subject? @relation(fields: [relatedSubjectId], references: [id])
+  isCompleted     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  @@index([studentId])
+  @@index([isCompleted])
+}
+
+// ─── AI ASSISTANT ─────────────────────────────────────────
+
+model AIConversation {
+  id        String   @id @default(cuid())
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title     String   @default("New Conversation")
+  subjectId String?
+  topicId   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages AIMessage[]
+
+  @@index([studentId])
+}
+
+model AIMessage {
+  id             String   @id @default(cuid())
+  conversationId String
+  conversation   AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String   // user | assistant
+  content        String
+  createdAt      DateTime @default(now())
+
+  @@index([conversationId])
+}
+
+// ─── NOTIFICATIONS ────────────────────────────────────────
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   @default("INFO") // INFO | SUCCESS | WARNING | ACHIEVEMENT | SESSION
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([read])
+}
