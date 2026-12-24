@@ -1,0 +1,47 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border: 1px dashed #CBD5E1;
+  border-radius: var(--radius-lg, 0.75rem);
+  background: rgba(248, 250, 252, 0.5);
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--soft-grey, #F1F5F9);
+  color: #94A3B8;
+  margin-bottom: 1rem;
+}
+.iconWrapper > svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.title {
+  margin: 0 0 0.5rem 0;
+  font-family: var(--font-poppins, 'Poppins', sans-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--deep-navy, #0F172A);
+}
+
+.description {
+  margin: 0;
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  color: #64748B;
+  max-width: 24rem;
+}
+
+.actionWrapper {
+  margin-top: 1.5rem;
+}
