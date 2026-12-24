@@ -1,0 +1,15 @@
+.container { display: flex; flex-direction: column; gap: 2rem; }
+.header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.header h1 { font-family: var(--font-heading); font-size: 2rem; color: var(--color-text); }
+.actions { display: flex; gap: 1rem; }
+.select { padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-background); color: var(--color-text); }
+.tableCard { overflow-x: auto; padding: 0; }
+.table { width: 100%; border-collapse: collapse; text-align: left; }
+.table th, .table td { padding: 1rem 1.5rem; border-bottom: 1px solid var(--color-border); }
+.table th { font-weight: 500; color: var(--color-text-muted); background: rgba(255,255,255,0.02); }
+.table tbody tr:hover { background: rgba(255,255,255,0.01); }
+.rolestudent { background: rgba(37,99,235,0.1); color: #3B82F6; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.875rem; text-transform: capitalize; }
+.roleteacher { background: rgba(124,58,237,0.1); color: #8B5CF6; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.875rem; text-transform: capitalize; }
+.roleadmin { background: rgba(239,68,68,0.1); color: #EF4444; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.875rem; text-transform: capitalize; }
+.rowActions { display: flex; gap: 0.5rem; }
+.deleteBtn { color: var(--color-danger); border-color: rgba(239,68,68,0.3); }
