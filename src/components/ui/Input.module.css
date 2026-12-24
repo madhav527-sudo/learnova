@@ -1,0 +1,83 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.label {
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--deep-navy, #0F172A);
+}
+
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md, 0.375rem);
+  border: 1px solid var(--soft-grey, #F1F5F9);
+  background: white;
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-size: 1rem;
+  color: var(--deep-navy, #0F172A);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--royal-blue, #2563EB);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.hasIcon {
+  padding-left: 2.5rem;
+}
+
+.hasPasswordToggle {
+  padding-right: 2.5rem;
+}
+
+.hasError {
+  border-color: #EF4444;
+}
+.hasError:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.icon {
+  position: absolute;
+  left: 0.75rem;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.passwordToggle:hover {
+  color: var(--deep-navy, #0F172A);
+}
+
+.errorMessage {
+  font-size: 0.75rem;
+  color: #EF4444;
+  font-family: var(--font-inter, 'Inter', sans-serif);
+}
