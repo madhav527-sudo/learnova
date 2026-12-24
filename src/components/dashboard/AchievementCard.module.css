@@ -1,0 +1,99 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg, 0.75rem);
+  background: white;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.unlocked {
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(135deg, var(--royal-blue), var(--royal-purple)) border-box;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.1);
+}
+
+.unlocked:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
+}
+
+.locked {
+  background: var(--soft-grey, #F1F5F9);
+  border-color: #E2E8F0;
+  opacity: 0.7;
+  filter: grayscale(100%);
+}
+
+.iconContainer {
+  position: relative;
+  width: 4.5rem;
+  height: 4.5rem;
+  background: #F8FAFC;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.unlocked .iconContainer {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+}
+
+.emoji {
+  font-size: 2.5rem;
+}
+
+.lockOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-poppins, 'Poppins', sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--deep-navy, #0F172A);
+}
+
+.description {
+  margin: 0;
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  color: #64748B;
+  line-height: 1.4;
+}
+
+.xpBadge {
+  font-family: var(--font-inter, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--royal-purple, #7C3AED);
+  background: rgba(124, 58, 237, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  margin-top: 0.5rem;
+}
+
+.locked .xpBadge {
+  color: #64748B;
+  background: #E2E8F0;
+}
